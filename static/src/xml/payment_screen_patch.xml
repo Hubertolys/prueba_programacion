@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!--
+        Tarea 3: Agregar botón "Boleta" en la pantalla de pago del POS.
+
+        El botón se agrega debajo del botón "Invoice" (js_invoice) dentro
+        del template PaymentScreenButtons.
+
+        Al hacer clic llama a clickBoleta() definido en payment_screen_patch.js,
+        que muestra un AlertDialog con el monto total a pagar.
+    -->
+    <t t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+
+        <xpath expr="//div[contains(@class,'payment-buttons')]/div[contains(@class,'d-flex') and contains(@class,'flex-sm-row')]"
+               position="after">
+            <div class="d-flex flex-column gap-2 w-100">
+                <button class="button boleta-button btn btn-light btn-lg w-100 lh-lg"
+                        t-on-click="clickBoleta">
+                    <i class="fa fa-file-text me-2" role="img" title="Boleta"/>
+                    <span>Boleta</span>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!--
+        Tarea 1: Agregar celda "Idioma" en cada fila del listado de clientes.
+        Se parchea tanto la vista desktop (tr > td) como la vista móvil.
+
+        Vista desktop: se agrega un <td> con el código de idioma después de
+        la columna "Contact" (partner-line-email).
+
+        Vista móvil: se agrega el idioma como línea adicional de información.
+    -->
+    <t t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension">
+
+        <!-- Vista desktop: agregar celda Idioma después de partner-line-email -->
+        <xpath expr="//td[contains(@class,'partner-line-email')]" position="after">
+            <td class="partner-line-lang">
+                <div t-if="props.partner.lang">
+                    <i class="fa fa-globe me-2"/>
+                    <t t-esc="props.partner.lang"/>
+                </div>
+            </td>
+        </xpath>
+
+        <!-- Vista móvil: agregar idioma en el bloque de información de contacto -->
+        <xpath expr="//div[contains(@class,'partner-line-email')]" position="inside">
+            <div class="mb-1" t-if="props.partner.lang">
+                <i class="fa fa-globe fa-fw me-2"/>
+                <t t-esc="props.partner.lang"/>
+            </div>
+        </xpath>
+
+    </t>
+
+</templates>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="canal_ventas_tienda" model="x.canal.ventas">
+            <field name="name">Tienda Física</field>
+        </record>
+        <record id="canal_ventas_online" model="x.canal.ventas">
+            <field name="name">Online / E-commerce</field>
+        </record>
+        <record id="canal_ventas_telefono" model="x.canal.ventas">
+            <field name="name">Teléfono</field>
+        </record>
+        <record id="canal_ventas_distribuidor" model="x.canal.ventas">
+            <field name="name">Distribuidor</field>
+        </record>
+        <record id="canal_ventas_mayorista" model="x.canal.ventas">
+            <field name="name">Mayorista</field>
+        </record>
+    </data>
+</odoo>

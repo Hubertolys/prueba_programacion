@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!--
+        Tarea 1: Agregar columna "Idioma" en el listado de clientes del POS.
+        El campo 'lang' ya viene cargado en el payload del partner desde el servidor
+        (definido en res_partner._load_pos_data_fields).
+
+        Se agrega la columna después de "Contact" en la cabecera de la tabla.
+    -->
+    <t t-inherit="point_of_sale.PartnerList" t-inherit-mode="extension">
+        <xpath expr="//th[contains(@class,'partner-line-email')]" position="after">
+            <th class="py-2">Idioma</th>
+        </xpath>
+    </t>
+
+</templates>

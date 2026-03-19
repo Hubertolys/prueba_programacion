@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_move_form_inherit_onboarding" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.onboarding</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+                <!--
+                    Tarea 7: Ocultar "Fecha de Factura" y reemplazar por "Fecha de emisión".
+
+                    En header_right_group el orden original es:
+                      label[1] → "Invoice Date"  (para out_invoice)
+                      field[1] → invoice_date     (para out_invoice, tiene placeholder=Today)
+                      label[2] → "Bill Date"      (para in_invoice)
+                      field[2] → invoice_date     (para in_invoice, sin placeholder)
+
+                    Odoo 18 prohíbe usar @string y @placeholder como selectores.
+                    Solución: usar índices numéricos, procesando de abajo hacia arriba
+                    para que los índices no se desplacen al aplicar cada XPath.
+                -->
+
+                <!-- PASO 1: Reemplazar label[2] ("Bill Date") → queda solo label[1] -->
+                <xpath expr="//group[@id='header_right_group']/label[@for='invoice_date'][2]"
+                       position="replace">
+                    <label for="x_fecha_emision" string="Fecha de emisión"
+                           style="font-weight:bold;"
+                           invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                </xpath>
+
+                <!-- PASO 2: Reemplazar label[1] ("Invoice Date") → ya no queda ninguno -->
+                <xpath expr="//group[@id='header_right_group']/label[@for='invoice_date'][1]"
+                       position="replace">
+                    <label for="x_fecha_emision" string="Fecha de emisión"
+                           style="font-weight:bold;"
+                           invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                </xpath>
+
+                <!-- PASO 3: Reemplazar field[2] (in_invoice) primero para preservar el índice [1] -->
+                <xpath expr="//group[@id='header_right_group']/field[@name='invoice_date'][2]"
+                       position="replace">
+                    <field name="x_fecha_emision" nolabel="1"
+                           invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                    <!-- Se mantiene oculto para que Odoo calcule vencimientos/términos de pago -->
+                    <field name="invoice_date" nolabel="1" options="{'warn_future': true}"
+                           invisible="True" readonly="state != 'draft'"/>
+                </xpath>
+
+                <!-- PASO 4: Reemplazar field[1] (out_invoice) - ahora es seguro pues [2] ya fue procesado -->
+                <xpath expr="//group[@id='header_right_group']/field[@name='invoice_date'][1]"
+                       position="replace">
+                    <field name="x_fecha_emision" nolabel="1"
+                           invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <!-- Se mantiene oculto para que Odoo calcule vencimientos/términos de pago -->
+                    <field name="invoice_date" nolabel="1" options="{'warn_future': true}"
+                           invisible="True" readonly="state != 'draft'" placeholder="Today"/>
+                </xpath>
+
+                <!-- =====================================================
+                     Tarea 5: Número de serie y correlativo (readonly),
+                     antes del campo Vendedor en la pestaña Otra información.
+                     ===================================================== -->
+                <xpath expr="//group[@name='sale_info_group']/field[@name='invoice_user_id']"
+                       position="before">
+                    <field name="x_serie" string="Número de Serie" readonly="1"/>
+                    <field name="x_correlativo" string="Número Correlativo" readonly="1"/>
+                </xpath>
+
+                <!-- =====================================================
+                     Tarea 6: Canal de ventas, debajo del campo Vendedor.
+                     ===================================================== -->
+                <xpath expr="//group[@name='sale_info_group']/field[@name='invoice_user_id']"
+                       position="after">
+                    <field name="x_canal_ventas_id" string="Canal de ventas"/>
+                </xpath>
+
+                <!-- =====================================================
+                     Tarea 9: Many2many de transferencias (stock.picking),
+                     en la pestaña Otra información, solo facturas de venta.
+                     ===================================================== -->
+                <xpath expr="//page[@id='other_tab']/group[@id='other_tab_group']"
+                       position="after">
+                    <group string="Transferencias relacionadas"
+                           name="x_pickings_group"
+                           invisible="move_type not in ('out_invoice', 'out_refund')">
+                        <field name="x_picking_ids"
+                               nolabel="1"
+                               colspan="2"
+                               widget="many2many_tags"
+                               readonly="1"
+                               options="{'no_create': True, 'no_open': False}"/>
+                    </group>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

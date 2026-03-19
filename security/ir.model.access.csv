@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_x_canal_ventas_user,x.canal.ventas user,model_x_canal_ventas,base.group_user,1,0,0,0
+access_x_canal_ventas_manager,x.canal.ventas manager,model_x_canal_ventas,account.group_account_manager,1,1,1,1
