@@ -1,7 +1,8 @@
 # Prueba de Programación — Odoo 18
 
 Módulo único (`prueba_programacion`) que implementa **9 funcionalidades personalizadas** sobre los módulos `point_of_sale` y `account` de Odoo 18.
-
+**Importante**
+El modulo se llama prueba_programacion, es muy importante que tenga ese nombre
 ---
 
 ## Requisitos previos
